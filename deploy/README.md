@@ -15,7 +15,7 @@ the renamed units, reload systemd, then enable and verify the new units. Do not
 run old and new tunnel or proxy units together.
 
 - Primary PostgreSQL 18: `git_db`, volume `git_git_db_data`, data directory
-  `/var/lib/postgresql/18/docker`; published **only** on `127.0.0.1:15002`.
+  `/var/lib/postgresql/18/docker`; published **only** on `127.0.0.1:3902`.
 - Standby: same PostgreSQL image build, volume `git_git_db_streaming`.
   The old OVH `git_git_db_data` volume is retained as a pre-migration rollback copy.
 - Inspur systemd unit `tunnel.service`: makes an outbound SSH

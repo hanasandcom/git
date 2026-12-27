@@ -7,7 +7,7 @@ StartLimitIntervalSec=0
 
 [Service]
 User=hanasand
-ExecStart=/usr/bin/ssh -NT -i /home/hanasand/.ssh/forgejo_replication_ed25519 -p 222 -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -R 127.0.0.1:15433:127.0.0.1:15002 ubuntu@192.99.32.185
+ExecStart=/usr/bin/ssh -NT -i /home/hanasand/.ssh/forgejo_replication_ed25519 -p 222 -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -R 127.0.0.1:15433:127.0.0.1:3902 ubuntu@192.99.32.185
 Restart=always
 RestartSec=5
 NoNewPrivileges=yes
