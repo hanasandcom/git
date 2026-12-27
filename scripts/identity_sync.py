@@ -109,12 +109,12 @@ def sync_org(org, people):
     if not HANDLE.fullmatch(slug):
         raise ValueError('Invalid organization')
     members=rows("SELECT user_id,role FROM organization_members WHERE status='active' AND organization_id="+sql(org['id'])) if org['active'] else []
-    desired={'Owners':set(),'Hanasand content':set(),'Hanasand members':set()}
+    desired={'Owners':set(),'Hanasand-content':set(),'Hanasand-members':set()}
     for member in members:
         name=people.get(member['user_id'])
         if name:
             role=member['role']
-            team='Owners' if role in ('owner','admin') else 'Hanasand content' if role=='content' else 'Hanasand members'
+            team='Owners' if role in ('owner','admin') else 'Hanasand-content' if role=='content' else 'Hanasand-members'
             desired[team].add(name)
     if not org['login']:
         if not desired['Owners']:
