@@ -10,7 +10,7 @@ and its PostgreSQL database; it is not the Forgejo application source code.
 
 | Service | Purpose | Host access |
 | --- | --- | --- |
-| `git` | Forgejo web UI, Git over SSH, and the Forgejo REST API | `127.0.0.1:8000` (HTTP) and `127.0.0.1:2222` (SSH) |
+| `git` | Forgejo web UI, Git over SSH, and the Forgejo REST API | `127.0.0.1:15000` (HTTP) and `127.0.0.1:2222` (SSH) |
 | `git_db` | PostgreSQL database used by Forgejo | `127.0.0.1:15432` (diagnostics/admin only) |
 
 The web and SSH ports bind to loopback and are expected to be published through
@@ -28,7 +28,7 @@ bot or application API.
 ## Requirements
 
 - Docker Engine with the Compose plugin
-- A reverse proxy configured to send HTTPS traffic to `127.0.0.1:8000`
+- A reverse proxy configured to send HTTPS traffic to `127.0.0.1:15000`
 - Existing Docker volumes named `git_git_data` and `git_git_db_data`
 - A strong database password stored in a local `.env` file
 
@@ -66,7 +66,7 @@ HTTPS hostname configured in the reverse proxy.
 ```sh
 docker compose ps
 docker compose logs --tail=100 git git_db
-curl -fsS http://127.0.0.1:8000/api/healthz
+curl -fsS http://127.0.0.1:15000/api/healthz
 curl -fsS https://git.hanasand.com/api/v1/version
 ```
 
