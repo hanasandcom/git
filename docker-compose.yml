@@ -48,7 +48,7 @@ services:
     cpus: "2.0"
     restart: always
     ports:
-      - "127.0.0.1:15432:5432"
+      - "127.0.0.1:15002:5432"
     environment:
       POSTGRES_USER: git
       POSTGRES_PASSWORD: ${DB_PASSWD}

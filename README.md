@@ -11,7 +11,7 @@ and its PostgreSQL database; it is not the Forgejo application source code.
 | Service | Purpose | Host access |
 | --- | --- | --- |
 | `git` | Forgejo web UI, Git over SSH, and the Forgejo REST API | `127.0.0.1:15000` (HTTP) and `127.0.0.1:2222` (SSH) |
-| `git_db` | PostgreSQL database used by Forgejo | `127.0.0.1:15432` (diagnostics/admin only) |
+| `git_db` | PostgreSQL database used by Forgejo | `127.0.0.1:15002` (diagnostics/admin only) |
 
 The web and SSH ports bind to loopback and are expected to be published through
 the host's reverse proxy and firewall. Containers communicate over Compose's
